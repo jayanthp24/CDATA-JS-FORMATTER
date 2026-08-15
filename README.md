@@ -54,7 +54,7 @@ This extension is useful for projects where JavaScript logic is stored inside XM
 - CDATA must be wrapped inside a `<code>` tag.
 - The extension improves readability and helps identify syntax issues inside embedded JavaScript.
 
-## Steps to install locally:
+## Steps to install locally
 
 ```bash
 npm install
