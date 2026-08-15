@@ -1,0 +1,61 @@
+{
+  "publisher": "Jayanthp24",
+  "name": "cdata-js-formatter",
+  "displayName": "CDATA JS Formatter",
+  "description": "JS syntax highlighting and error detection inside XML CDATA sections.",
+  "version": "1.2.1",
+  "engines": { "vscode": "^1.85.0" },
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "galleryBanner": {
+    "color": "#071426",
+    "theme": "dark"
+  },
+  "categories": ["Formatters", "Linters"],
+  "activationEvents": ["onLanguage:xml", "onLanguage:cdata", "*"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "grammars": [
+      {
+        "path": "./syntaxes/cdata-js.json",
+        "scopeName": "inline.js.cdata",
+        "injectTo": ["text.xml", "text.cdata"],
+        "embeddedLanguages": {
+          "meta.embedded.block.javascript": "javascript"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "cdataFormatter.formatNow",
+        "title": "Validate CDATA Sections",
+        "category": "CDATA JS Formatter"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cdataFormatter.formatNow",
+          "when": "resourceLangId == xml || resourceLangId == cdata",
+          "group": "1_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "npm run build -- --watch",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}

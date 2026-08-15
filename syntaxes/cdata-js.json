@@ -1,0 +1,21 @@
+{
+  "scopeName": "inline.js.cdata",
+  "injectionSelector": "L:text.xml, L:text.cdata",
+  "patterns": [
+    {
+      "name": "meta.embedded.block.javascript",
+      "begin": "<!\\[CDATA\\[",
+      "end": "\\]\\]>",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.embedded.begin.xml" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.section.embedded.end.xml" }
+      },
+      "contentName": "meta.embedded.block.javascript",
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    }
+  ]
+}
